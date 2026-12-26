@@ -36,7 +36,7 @@ jobs:
 
       - name: Projeyi ZIP dosyasından çıkar
         run: |
-          unzip -o Puantaj_15_14_Telefondan_APK_Derleme.zip
+          unzip -o Puantaj_Yeni_Tasarim_Paket.zip
 
       - name: Java ve Kotlin hedeflerini düzelt
         run: |
