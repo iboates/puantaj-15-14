@@ -30,6 +30,28 @@ jobs:
       - name: Projeyi ZIP'ten cikar
         run: unzip -o Puantaj_15_14_Telefondan_APK_Derleme.zip -d .
 
+      - name: Java ve Kotlin hedeflerini 17 yap
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("Puantaj1514_Android/app/build.gradle.kts")
+          s = p.read_text()
+          s = s.replace(
+              "android {\n",
+              """android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          """,
+              1
+          )
+          p.write_text(s)
+          PY
+
       - name: APK olustur
         run: gradle -p Puantaj1514_Android assembleDebug
 
