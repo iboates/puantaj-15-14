@@ -15,16 +15,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Android SDK kur
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
 
-      - name: Android SDK
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Android paketlerini kur
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: ZIP dosyasini ac
+      - name: Projeyi ZIP'ten cikar
         run: unzip -o Puantaj_15_14_Telefondan_APK_Derleme.zip -d .
 
       - name: APK olustur
