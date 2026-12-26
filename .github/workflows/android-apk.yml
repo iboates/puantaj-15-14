@@ -36,7 +36,7 @@ jobs:
 
       - name: Projeyi ZIP dosyasından çıkar
         run: |
-          unzip -o Puantaj_Yeni_Tasarim_Paket.zip
+          unzip -o "Puantaj_Yeni_Tasarim_Paket (1).zip"
 
       - name: Java ve Kotlin hedeflerini düzelt
         run: |
